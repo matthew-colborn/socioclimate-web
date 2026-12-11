@@ -23,11 +23,12 @@ export const MAILTO = `mailto:${SITE.email}`;
  */
 export const NAV = [
   { n: '00', href: '/', label: 'Home' },
-  { n: '01', href: '/services', label: 'Services' },
-  { n: '02', href: '/access', label: 'Access' },
-  { n: '03', href: '/databases', label: 'Databases' },
-  { n: '04', href: '/research', label: 'Research' },
-  { n: '05', href: '/contact', label: 'Contact' },
+  { n: '01', href: '/about', label: 'About' },
+  { n: '02', href: '/services', label: 'Services' },
+  { n: '03', href: '/access', label: 'Access' },
+  { n: '04', href: '/databases', label: 'Databases' },
+  { n: '05', href: '/research', label: 'Research' },
+  { n: '06', href: '/contact', label: 'Contact' },
 ] as const;
 
 /**

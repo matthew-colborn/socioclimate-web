@@ -1,7 +1,6 @@
 ---
 /**
- * The register: glass archive tiles, and on /databases the full table under
- * them. Rendered from src/content/instances, so a new file is a new row.
+ * The register as a table. Rendered from src/content/instances, so a new file is a new row.
  * Private instances never show records, counts, addresses or owners: a row
  * carries only its ID, name, sector and stage.
  */
@@ -21,23 +20,6 @@ const rows = (await getCollection('instances'))
     href: e.data.status === 'open' ? null : `/databases/${e.id}`,
   }));
 ---
-<div class="sc-archive" data-reveal-stagger data-caustic>
-  {rows.map((r) => r.href ? (
-    <a class="sc-tile" href={r.href}>
-      <span class="date">{r.d.code} · {r.d.asOf}</span>
-      <span class="name">{r.d.name}</span>
-      <span class="sector">{r.d.sector}</span>
-      <Status status={r.status} />
-    </a>
-  ) : (
-    <div class="sc-tile is-open">
-      <span class="date">{r.d.code} · open</span>
-      <span class="name">{r.d.name}</span>
-      <Status status={r.status} />
-    </div>
-  ))}
-</div>
-
 {table && (
   <table class="sc-register" data-reveal>
     <thead>

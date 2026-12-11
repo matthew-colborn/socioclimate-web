@@ -17,6 +17,8 @@ export const isPlaceholder = (s: string | null | undefined): boolean =>
 export function lit(s: string): string {
   return esc(s)
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    // " | " is a deliberate line break in a display headline.
+    .replace(/\s\|\s/g, ' <br>')
     .replace(/\[(VERIFY|MATTHEW)([^\]]*)\]/g, '<span class="sc-flag">[$1$2]</span>');
 }
 
@@ -71,6 +73,9 @@ export const KIND_LABEL = {
 } as const;
 
 /** "03 · Databases" -> { n: "03", rest: "Databases" }. */
+/** A heading with its line-break marker removed, for <title> and aria use. */
+export const plain = (s: string): string => s.replace(/\s\|\s/g, ' ').replace(/\*/g, '');
+
 export function splitEyebrow(s: string): { n: string; rest: string } {
   const m = s.match(/^(\S+)\s*·\s*(.*)$/);
   return m ? { n: m[1], rest: m[2] } : { n: '', rest: s };

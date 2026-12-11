@@ -2,12 +2,8 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Field from '../components/Field.astro';
-import Motif from '../components/Motif.astro';
 import Hero from '../components/sc/Hero.astro';
-import SectionHead from '../components/sc/SectionHead.astro';
-import Register from '../components/sc/Register.astro';
-import Ridge from '../components/sc/Ridge.astro';
-import { SITE } from '../config/site';
+import Section from '../components/sc/Section.astro';
 import { lit } from '../lib/copy';
 
 const page = await getEntry('pages', 'home');
@@ -19,150 +15,99 @@ const sec = (k: string) => {
   return s;
 };
 const beats = d.beats ?? [];
-const [register, access, loop, method, close] = ['register', 'access', 'loop', 'method', 'close'].map(sec);
-const sc01 = await getEntry('instances', 'deed-restricted');
+const [facts, argument, arms, access, question, thinking, close] =
+  ['facts', 'argument', 'arms', 'access', 'question', 'thinking', 'close'].map(sec);
 ---
 <BaseLayout title={d.title} description={d.description} organization={true}>
-  <Hero
-    eyebrow={d.eyebrow}
-    heading={d.heading}
-    lead={d.lead}
-    primary={d.primary}
-    secondary={d.secondary}
-    abyss={true}
-    corners={{ tl: 'MMXXVI', tr: `${SITE.place} · ${sc01?.data.coordinates ?? ''}` }}
-    ticks={['117°20′W', '117°15′W', '117°10′W', '117°05′W', '117°00′W']}
-  >
-    <div class="sc-portal" slot="visual">
-      <canvas class="sc-plankton" data-plankton="sparkle" aria-hidden="true"></canvas>
-      <Motif name="portal" />
+  <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} primary={d.primary} secondary={d.secondary} tall={true} mark={true} />
+
+  <Section label={facts.label}>
+    <ul class="ed-facts" data-reveal-stagger>
+      {facts.items.map((f) => <li><b>{f.title}</b><span>{f.body}</span></li>)}
+    </ul>
+  </Section>
+
+  <Section label={arms.label} title={arms.title} lead={arms.lead} id="arms">
+    <div class="ed-cards" data-reveal-stagger>
+      {arms.items.map((it) => (
+        <a class="ed-card" href={it.href}>
+          <span class="chip">{it.chip}</span>
+          <h3>{it.title}</h3>
+          {it.body && <p>{it.body}</p>}
+          <span class="go">{it.chip} <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
     </div>
-  </Hero>
+  </Section>
 
-  <Ridge />
-
-  {/* The argument: the live rotator, three beats, its pause control intact. */}
-  <section
-    class="sc-section"
-    data-thesis
-    aria-roledescription="carousel"
-    aria-label="The argument, in three beats"
-  >
-    <div class="wrap sc-argument">
-      <div class="hero__copy">
-        <div class="hero__stack" data-beat-stack>
-          {beats.map((b, i) => (
-            <article
-              class:list={['beat', i === 0 && 'is-on']}
-              data-beat={b.headline}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`Beat ${i + 1} of ${beats.length}`}
-              aria-hidden={i === 0 ? 'false' : 'true'}
-            >
-              <p class="hero__eyebrow"><span class="hero__n">{b.n}</span><span>The argument</span></p>
-              <h2 class="hero__h">{b.headline}</h2>
-              <p class="hero__line">{b.line}</p>
-              {b.readouts.length > 0 && (
-                <ul class="beat__readouts">
-                  {b.readouts.map((r) => (
-                    <li class="readout">
-                      <span class="readout__label">{r.label}</span>
-                      <span class="beat__value">{r.value}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          ))}
-        </div>
-        <div class="hero__act">
-          <div class="beat-ctl">
-            <button class="beat-ctl__pause" type="button" data-beat-pause aria-pressed="false">
-              <span class="beat-ctl__glyph" aria-hidden="true"></span>
-              <span data-beat-pause-label>Pause</span>
-              <span class="visually-hidden"> the rotation</span>
-            </button>
-            <ul class="beat-ctl__dots">
-              {beats.map((b, i) => (
-                <li>
-                  <button type="button" data-beat-goto={i} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Show beat ${i + 1} of ${beats.length}`}>
-                    <span aria-hidden="true">{b.n}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+  {/* The argument: the live rotator, kept as the site's one carousel. */}
+  <section class="ed-section" data-thesis aria-roledescription="carousel" aria-label="The argument, in three beats">
+    <div class="wrap ed-section__grid">
+      <p class="ed-section__label">{argument.label}</p>
+      <div class="ed-argument">
+        <div class="hero__copy">
+          <div class="hero__stack" data-beat-stack>
+            {beats.map((b, i) => (
+              <article class:list={['beat', i === 0 && 'is-on']} data-beat={b.headline} role="group"
+                aria-roledescription="slide" aria-label={`Beat ${i + 1} of ${beats.length}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+                <p class="hero__eyebrow"><span class="hero__n">{b.n}</span></p>
+                <h2 class="hero__h">{b.headline}</h2>
+                <p class="hero__line">{b.line}</p>
+                {b.readouts.length > 0 && (
+                  <ul class="beat__readouts">
+                    {b.readouts.map((r) => (
+                      <li class="readout"><span class="readout__label">{r.label}</span><span class="beat__value">{r.value}</span></li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+          <div class="hero__act">
+            <div class="beat-ctl">
+              <button class="beat-ctl__pause" type="button" data-beat-pause aria-pressed="false">
+                <span class="beat-ctl__glyph" aria-hidden="true"></span>
+                <span data-beat-pause-label>Pause</span>
+                <span class="visually-hidden"> the rotation</span>
+              </button>
+              <ul class="beat-ctl__dots">
+                {beats.map((b, i) => (
+                  <li><button type="button" data-beat-goto={i} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Show beat ${i + 1} of ${beats.length}`}><span aria-hidden="true">{b.n}</span></button></li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="hero__field"><Field scene="flame" priority={false} /></div>
-      <p class="visually-hidden" data-beat-live aria-live="off" aria-atomic="true"></p>
-    </div>
-  </section>
-
-  <section class="sc-section" aria-labelledby="register-h">
-    <div class="wrap">
-      <SectionHead label={register.label} title={register.title} lead={register.lead} id="register-h" />
-      <Register />
-      <a class="sc-link" href="/databases">{register.link}<span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-
-  <Ridge flip />
-
-  {/* Access: the larger pitch. A client of a data company sees what it sees. */}
-  <section class="sc-section" aria-labelledby="access-h" data-caustic>
-    <div class="wrap sc-access">
-      <div>
-        <SectionHead label={access.label} title={access.title} lead={access.lead} id="access-h" />
-        <a class="sc-btn sc-btn--secondary" href="/access">{access.link}<span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-      <ul class="sc-access__list" data-reveal-stagger>
-        {access.items.map((it) => (
-          <li class="sc-liquid">
-            {it.chip && <span class="sc-chip">{it.chip}</span>}
-            <h3 class="sc-h4" set:html={lit(it.title)} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="sc-section" aria-labelledby="loop-h">
-    <div class="wrap">
-      <SectionHead label={loop.label} title={loop.title} id="loop-h" />
-      <div class="sc-liquid-grid" data-reveal-stagger>
-        {loop.items.map((it) => (
-          <a class="sc-liquid" href={it.href}>
-            {it.chip && <span class="sc-chip">{it.chip}</span>}
-            <span class="n">{it.n}</span>
-            <h3 class="sc-h4">{it.title}</h3>
-            {it.body && <p>{it.body}</p>}
-          </a>
-        ))}
+        <div class="hero__field"><Field scene="flame" /></div>
+        <p class="visually-hidden" data-beat-live aria-live="off" aria-atomic="true"></p>
       </div>
     </div>
   </section>
 
-  <section class="sc-section" aria-labelledby="method-h">
-    <div class="wrap">
-      <SectionHead label={method.label} title={method.title} id="method-h" />
-      <div class="sc-weave-wrap" aria-hidden="true" data-reveal><Motif name="weave" /></div>
-      <ol class="sc-steps" data-reveal-stagger>
-        {method.items.map((it) => (
-          <li>
-            <h3 class="sc-h4">{it.title}</h3>
-            {it.body && <p>{it.body}</p>}
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <Section label={access.label} title={access.title} lead={access.lead} id="access">
+    <a class="ed-link" href="/access" data-reveal>{access.link}<span aria-hidden="true">→</span></a>
+  </Section>
 
-  <section class="sc-section sc-close" aria-labelledby="close-h">
-    <div class="wrap">
-      <SectionHead title={close.title} id="close-h" />
-      <a class="sc-btn sc-btn--secondary" href="/contact">{close.link}<span class="arrow" aria-hidden="true">↗</span></a>
+  <Section label={question.label} title={question.title} lead={question.lead} id="question">
+    <a class="ed-link" href="/contact" data-reveal>{question.link}<span aria-hidden="true">→</span></a>
+  </Section>
+
+  <Section label={thinking.label} title={thinking.title} id="thinking">
+    <div class="ed-cards" data-reveal-stagger>
+      {thinking.items.map((it) => (
+        <a class="ed-card" href={it.href}>
+          <span class="chip">{it.chip}</span>
+          <h3>{it.title}</h3>
+          {it.body && <p>{it.body}</p>}
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <section class="ed-close" aria-labelledby="close-h">
+    <div class="wrap" data-reveal-stagger>
+      <h2 class="ed-h2" id="close-h" set:html={lit(close.title!)} />
+      <a class="cta" href="/contact">{close.link}<span class="cta__arrow" aria-hidden="true">↗</span></a>
     </div>
   </section>
 </BaseLayout>

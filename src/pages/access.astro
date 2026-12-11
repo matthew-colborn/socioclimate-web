@@ -2,9 +2,7 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sc/Hero.astro';
-import Motif from '../components/Motif.astro';
-import SectionHead from '../components/sc/SectionHead.astro';
-import Ridge from '../components/sc/Ridge.astro';
+import Section from '../components/sc/Section.astro';
 import { lit } from '../lib/copy';
 
 const d = (await getEntry('pages', 'access'))!.data;
@@ -16,51 +14,31 @@ const sec = (k: string) => {
 const [includes, why, limits, close] = ['includes', 'why', 'limits', 'close'].map(sec);
 ---
 <BaseLayout title={d.title} description={d.description}>
-  <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} primary={d.primary} secondary={d.secondary}>
-    <div class="sc-observe" slot="visual">
-      <Motif name="lens" />
+  <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} primary={d.primary} secondary={d.secondary} />
+
+  <Section label={includes.label} title={includes.title} id="includes">
+    <div class="ed-cards" data-reveal-stagger>
+      {includes.items.map((it) => (
+        <div class="ed-card">
+          <span class="chip">{it.n} · {it.chip}</span>
+          <h3>{it.title}</h3>
+          {it.body && <p>{it.body}</p>}
+        </div>
+      ))}
     </div>
-  </Hero>
+  </Section>
 
-  <Ridge />
+  <Section label={why.label} title={why.title} lead={why.lead} id="why" />
 
-  <section class="sc-section" aria-labelledby="includes-h">
-    <div class="wrap">
-      <SectionHead label={includes.label} title={includes.title} id="includes-h" />
-      <div class="sc-liquid-grid" data-reveal-stagger data-caustic>
-        {includes.items.map((it) => (
-          <div class="sc-liquid">
-            {it.chip && <span class="sc-chip">{it.chip}</span>}
-            <span class="n">{it.n}</span>
-            <h3 class="sc-h4">{it.title}</h3>
-            {it.body && <p>{it.body}</p>}
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Section label={limits.label} title={limits.title} id="limits">
+    {limits.lead && <p class="sc-disclosure" data-reveal set:html={lit(limits.lead)} />}
+  </Section>
 
-  <section class="sc-section" aria-labelledby="why-h">
-    <div class="wrap">
-      <SectionHead label={why.label} title={why.title} lead={why.lead} id="why-h" />
-      <div class="sc-weave-wrap" aria-hidden="true" data-reveal><Motif name="weave" /></div>
-    </div>
-  </section>
-
-  <Ridge flip />
-
-  <section class="sc-section" aria-labelledby="limits-h">
-    <div class="wrap">
-      <SectionHead label={limits.label} title={limits.title} id="limits-h">
-        {limits.lead && <p class="sc-disclosure" set:html={lit(limits.lead)} />}
-      </SectionHead>
-    </div>
-  </section>
-
-  <section class="sc-section sc-close" aria-labelledby="close-h">
-    <div class="wrap">
-      <SectionHead title={close.title} lead={close.lead} id="close-h" />
-      <a class="sc-btn sc-btn--secondary" href={d.primary!.href}>{close.link}<span class="arrow" aria-hidden="true">↗</span></a>
+  <section class="ed-close" aria-labelledby="close-h">
+    <div class="wrap" data-reveal-stagger>
+      <h2 class="ed-h2" id="close-h" set:html={lit(close.title!)} />
+      {close.lead && <p class="ed-lead ed-lead--sm">{close.lead}</p>}
+      <a class="ed-link" href={d.primary!.href}>{close.link}<span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

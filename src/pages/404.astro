@@ -7,5 +7,5 @@ const d = (await getEntry('pages', 'contact'))!.data;
 const nf = d.sections.find((s) => s.key === 'notfound')!;
 ---
 <BaseLayout title="Not found · SocioClimate" description={nf.lead!}>
-  <Hero eyebrow="404" heading={nf.title!} lead={nf.lead!} primary={{ label: nf.link!, href: '/databases' }} />
+  <Hero eyebrow="404" heading={nf.title!} lead={nf.lead!} primary={{ label: nf.link!, href: '/' }} />
 </BaseLayout>

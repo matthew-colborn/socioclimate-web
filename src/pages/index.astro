@@ -15,15 +15,15 @@ const sec = (k: string) => {
   return s;
 };
 const beats = d.beats ?? [];
-const [facts, argument, arms, access, question, thinking, close] =
-  ['facts', 'argument', 'arms', 'access', 'question', 'thinking', 'close'].map(sec);
+const [facts, argument, arms, thinking, close] =
+  ['facts', 'argument', 'arms', 'thinking', 'close'].map(sec);
 ---
 <BaseLayout title={d.title} description={d.description} organization={true}>
   <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} primary={d.primary} secondary={d.secondary} tall={true} mark={true} />
 
   <Section label={facts.label}>
     <ul class="ed-facts" data-reveal-stagger>
-      {facts.items.map((f) => <li><b>{f.title}</b><span>{f.body}</span></li>)}
+      {facts.items.map((f) => <li><b set:html={lit(f.title)} /><span>{f.body}</span></li>)}
     </ul>
   </Section>
 
@@ -83,14 +83,6 @@ const [facts, argument, arms, access, question, thinking, close] =
       </div>
     </div>
   </section>
-
-  <Section label={access.label} title={access.title} lead={access.lead} id="access">
-    <a class="ed-link" href="/access" data-reveal>{access.link}<span aria-hidden="true">→</span></a>
-  </Section>
-
-  <Section label={question.label} title={question.title} lead={question.lead} id="question">
-    <a class="ed-link" href="/contact" data-reveal>{question.link}<span aria-hidden="true">→</span></a>
-  </Section>
 
   <Section label={thinking.label} title={thinking.title} id="thinking">
     <div class="ed-cards" data-reveal-stagger>

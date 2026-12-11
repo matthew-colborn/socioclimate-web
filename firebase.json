@@ -14,7 +14,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; img-src 'self'; connect-src 'self' https://api.web3forms.com; font-src 'self'; style-src 'self'; script-src 'self' 'sha256-9nJQv0xCmiMf3YtKUZmchpsVboi+9kEhwHOcXatJFkY='; upgrade-insecure-requests"
+            "value": "default-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; img-src 'self'; connect-src 'self'; font-src 'self'; style-src 'self'; script-src 'self' 'sha256-HMajLTspU9As0aHzKKhjp1RGwdje7LM9uY2szF4kLhg='; upgrade-insecure-requests"
           },
           {
             "key": "X-Content-Type-Options",
@@ -104,12 +104,32 @@
     "redirects": [
       {
         "source": "/what-we-do",
-        "destination": "/services",
+        "destination": "/approach",
+        "type": 301
+      },
+      {
+        "source": "/services",
+        "destination": "/approach",
         "type": 301
       },
       {
         "source": "/portfolio",
-        "destination": "/databases",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/access",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/databases",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/databases/**",
+        "destination": "/",
         "type": 301
       }
     ]

@@ -231,3 +231,7 @@ a.ed-card:hover .go span { transform: translateX(4px); }
 
 /* --- Calm: the editorial site moves little --------------------------------- */
 .reveal-ready [data-reveal], .reveal-ready [data-reveal-stagger] > * { filter: none; --rise: 14px; }
+
+/* The address on Contact is the page's one action, set as a headline. */
+.ed-mail { text-decoration: none; word-break: break-word; }
+.ed-mail:hover { color: var(--cyan-bright); }

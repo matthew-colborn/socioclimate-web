@@ -1,0 +1,37 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sc/Hero.astro';
+import Section from '../components/sc/Section.astro';
+import { lit } from '../lib/copy';
+
+const d = (await getEntry('pages', 'about'))!.data;
+const sec = (k: string) => {
+  const s = d.sections.find((x) => x.key === k);
+  if (!s) throw new Error(`about.mdx is missing the "${k}" section`);
+  return s;
+};
+const [facts, values, close] = ['facts', 'values', 'close'].map(sec);
+---
+<BaseLayout title={d.title} description={d.description}>
+  <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} mark={true} />
+
+  <Section label={facts.label}>
+    <ol class="ed-lines" data-reveal-stagger>
+      {facts.items.map((f) => <li><span set:html={lit(f.title)} /></li>)}
+    </ol>
+  </Section>
+
+  <Section label={values.label} title={values.title} id="values">
+    <div class="ed-values" data-reveal-stagger>
+      {values.items.map((v) => <div><h3>{v.title}</h3>{v.body && <p>{v.body}</p>}</div>)}
+    </div>
+  </Section>
+
+  <section class="ed-close" aria-labelledby="close-h">
+    <div class="wrap" data-reveal-stagger>
+      <h2 class="ed-h2" id="close-h" set:html={lit(close.title!)} />
+      <a class="cta" href="/contact">{close.link}<span class="cta__arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

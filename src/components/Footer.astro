@@ -7,13 +7,14 @@ import { lit } from '../lib/copy';
 
 const g = (await getEntry('pages', 'global'))!.data;
 const f = g.sections.find((s) => s.key === 'footer')!.items;
+const legal = g.sections.find((s) => s.key === 'legal')!.items;
 const year = 2026;
 ---
 <footer class="site-foot">
   <canvas class="sc-plankton" data-plankton aria-hidden="true"></canvas>
   <div class="wrap site-foot__inner">
     <div class="site-foot__brand">
-      <CircuitFlame size={72} glow={true} animate={true} title="" class="sc-flame-mark-xl" />
+      <CircuitFlame size={40} glow={true} animate={true} title="" />
       <Wordmark size="md" />
       <p class="site-foot__say">{g.heading}</p>
     </div>
@@ -28,14 +29,15 @@ const year = 2026;
     <div>
       <h2 class="site-foot__h">{f[1].title}</h2>
       <ul>
-        <li><a href={f[2].href}>{f[2].title}</a></li>
-        <li><a href={f[3].href}>{f[3].title}</a></li>
         <li><a href={MAILTO}>{SITE.email}</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap site-foot__legal">
-    <p class="sc-disclosure" set:html={lit(g.lead)} />
+    <div class="site-foot__fine">
+      <p set:html={lit(g.lead)} />
+      {legal.map((l) => <p set:html={lit(l.title)} />)}
+    </div>
     <div class="site-foot__row">
       <p>© {year} {SITE.legalName}. {SITE.place}.</p>
       <button class="site-foot__motion" type="button" data-motion-toggle aria-pressed="true">

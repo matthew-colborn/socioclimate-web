@@ -1,0 +1,47 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Field from '../components/Field.astro';
+import Hero from '../components/sc/Hero.astro';
+import Section from '../components/sc/Section.astro';
+
+const d = (await getEntry('pages', 'approach'))!.data;
+const sec = (k: string) => {
+  const s = d.sections.find((x) => x.key === k);
+  if (!s) throw new Error(`approach.mdx is missing the "${k}" section`);
+  return s;
+};
+const [steps, principles] = ['steps', 'principles'].map(sec);
+---
+<BaseLayout title={d.title} description={d.description}>
+  <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} />
+
+  {/* The four steps beside the live process scene, pinned while they scroll. */}
+  <Section label={steps.label} title={steps.title} id="process">
+    <div class="sc-process" data-process>
+      <div class="process__stage"><Field scene="process" variant="panel" /></div>
+      <div class="sc-process__steps">
+        {steps.items.map((it, i) => (
+          <article class="sc-process__step" id={it.n} data-reveal>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{it.title}</h3>
+            {it.body && <p>{it.body}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section label={principles.label} title={principles.title} id="principles">
+    <div class="ed-cards" data-reveal-stagger>
+      {principles.items.map((it) => (
+        <div class="ed-card">
+          <span class="chip">{it.chip}</span>
+          <h3>{it.title}</h3>
+          {it.body && <p>{it.body}</p>}
+        </div>
+      ))}
+    </div>
+  </Section>
+
+</BaseLayout>

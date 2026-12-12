@@ -1,0 +1,34 @@
+---
+/**
+ * The editorial section: a hairline rule across the page, the mono label in a
+ * narrow left column, and the heading, lead and content in the wide right
+ * column. Every section on every page uses it, which is what makes the site
+ * read as one document.
+ */
+import { lit } from '../../lib/copy';
+interface Props {
+  label?: string;
+  title?: string;
+  lead?: string;
+  id?: string;
+  /** Let the slot run the full width under the heading (tables, grids). */
+  wide?: boolean;
+}
+const { label, title, lead, id, wide = false } = Astro.props;
+const hid = id ? `${id}-h` : undefined;
+---
+<section class="ed-section" id={id} aria-labelledby={title ? hid : undefined} aria-label={!title ? label : undefined}>
+  <div class="wrap ed-section__grid">
+    <p class="ed-section__label" data-reveal>{label}</p>
+    <div class="ed-section__body">
+      {(title || lead) && (
+        <div class="ed-section__head" data-reveal-stagger>
+          {title && <h2 class="ed-h2" id={hid} set:html={lit(title)} />}
+          {lead && <p class="ed-lead ed-lead--sm" set:html={lit(lead)} />}
+        </div>
+      )}
+      {!wide && <slot />}
+    </div>
+  </div>
+  {wide && <div class="wrap ed-section__wide"><slot /></div>}
+</section>

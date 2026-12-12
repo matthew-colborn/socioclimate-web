@@ -59,6 +59,13 @@ const PAIRS = [
   ['--paper-mute', '--blue-deep', 'body', 'Muted mono at the top of the depth gradient'],
   ['--paper-dim', '--blue-deep', 'body', 'Body text at the top of the depth gradient'],
 
+  // Section tones: the navy band and the one white band per page.
+  ['--paper', '--blue-deep', 'body', 'Headings on the navy band'],
+  ['--cyan', '--blue-deep', 'body', 'Lit word and links on the navy band'],
+  ['--ink', '--paper', 'body', 'Text on the white band'],
+  ['--blue-deep', '--paper', 'body', 'Labels and secondary text on the white band'],
+  ['--blue-lift', '--paper', 'body', 'Lit word on the white band (cyan cannot carry white)'],
+
   ['--teal-deep', '--ink', 'deco', 'Rules, borders, input outlines'],
   ['--teal-deep', '--ink-black', 'deco', 'Routed trace lines'],
   ['--teal-shadow', '--ink-black', 'deco', 'Section dividers'],

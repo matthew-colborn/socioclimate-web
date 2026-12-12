@@ -7,7 +7,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { ClientRouter } from 'astro:transitions';
 import { SITE } from '../config/site';
-import Motif from '../components/Motif.astro';
 
 interface Props {
   /** The full <title>, exactly as written in the page's MDX. */
@@ -82,26 +81,15 @@ const orgLd = {
   </head>
 
   <body data-depth-max={depthMax}>
-    {/* The wave surface from beneath the flame, behind the whole page. Fixed
-        and aria-hidden: it is ground, not content, and it never affects
-        layout, so it cannot move anything or contribute to CLS. */}
-    <canvas class="backdrop" data-backdrop aria-hidden="true"></canvas>
-
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main">
       <slot />
     </main>
 
-    {/* The crystal colonnade closes every page, standing on its own water. */}
-    <div class="wrap sc-colonnade-wrap" aria-hidden="true" data-reveal><Motif name="colonnade" /></div>
     <Footer />
 
-    {/* Scroll read as depth. Desktop only; decorative. */}
-    <div class="sc-depth" aria-hidden="true"><span data-depth>0000</span> M</div>
-
     <script>
-      import { initBackdrop } from '../lib/field/backdrop';
       import { mountFields } from '../lib/field/mount';
       import { initProcess } from '../lib/process-controller';
       import { initThesis } from '../lib/thesis';
@@ -109,7 +97,7 @@ const orgLd = {
       import { initMotion } from '../lib/motion';
       // With ClientRouter the document is never torn down, so everything that
       // binds to page content re-runs on astro:page-load. The backdrop is
-      // document-level and starts once.
+      // gone in the editorial design.
       const boot = (): void => {
         initNav();
         mountFields();
@@ -118,7 +106,6 @@ const orgLd = {
         initProcess();
         initMotion();
       };
-      initBackdrop();
       document.addEventListener('astro:page-load', boot);
     </script>
   </body>

@@ -13,11 +13,16 @@ interface Props {
   id?: string;
   /** Let the slot run the full width under the heading (tables, grids). */
   wide?: boolean;
+  /**
+   * The band's ground: the page's ink, the deep navy band, or the one white
+   * band a page may carry. Rhythm, not decoration: alternate, never stack.
+   */
+  tone?: 'ink' | 'blue' | 'paper';
 }
-const { label, title, lead, id, wide = false } = Astro.props;
+const { label, title, lead, id, wide = false, tone = 'ink' } = Astro.props;
 const hid = id ? `${id}-h` : undefined;
 ---
-<section class="ed-section" id={id} aria-labelledby={title ? hid : undefined} aria-label={!title ? label : undefined}>
+<section class:list={['ed-section', `ed-section--${tone}`]} id={id} aria-labelledby={title ? hid : undefined} aria-label={!title ? label : undefined}>
   <div class="wrap ed-section__grid">
     <p class="ed-section__label" data-reveal>{label}</p>
     <div class="ed-section__body">

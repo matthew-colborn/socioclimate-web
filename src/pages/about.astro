@@ -22,7 +22,7 @@ const [facts, values, close] = ['facts', 'values', 'close'].map(sec);
     </ol>
   </Section>
 
-  <Section label={values.label} title={values.title} id="values">
+  <Section label={values.label} title={values.title} id="values" tone="blue">
     <div class="ed-values" data-reveal-stagger>
       {values.items.map((v) => <div><h3>{v.title}</h3>{v.body && <p>{v.body}</p>}</div>)}
     </div>

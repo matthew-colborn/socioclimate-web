@@ -21,11 +21,11 @@ const [intro, facts, argument, arms, close] =
 <BaseLayout title={d.title} description={d.description} organization={true}>
   <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} primary={d.primary} secondary={d.secondary} tall={true} mark={true} />
 
-  <Section label={intro.label}>
+  <Section label={intro.label} tone="paper">
     <p class="ed-intro" data-reveal set:html={lit(intro.lead!)} />
   </Section>
 
-  <Section label={facts.label}>
+  <Section label={facts.label} tone="blue">
     <ul class="ed-facts" data-reveal-stagger>
       {facts.items.map((f) => <li><b set:html={lit(f.title)} /><span>{f.body}</span></li>)}
     </ul>
@@ -45,7 +45,7 @@ const [intro, facts, argument, arms, close] =
   </Section>
 
   {/* The argument: the live rotator, kept as the site's one carousel. */}
-  <section class="ed-section" data-thesis aria-roledescription="carousel" aria-label="The argument, in three beats">
+  <section class="ed-section ed-section--blue" data-thesis aria-roledescription="carousel" aria-label="The argument, in three beats">
     <div class="wrap ed-section__grid">
       <p class="ed-section__label">{argument.label}</p>
       <div class="ed-argument">

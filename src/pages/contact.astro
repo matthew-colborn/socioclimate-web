@@ -12,7 +12,7 @@ const direct = d.sections.find((s) => s.key === 'direct')!;
 <BaseLayout title={d.title} description={d.description}>
   <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} />
 
-  <Section label={direct.label}>
+  <Section label={direct.label} tone="blue">
     <div class="ed-section__head" data-reveal-stagger>
       <a class="ed-h2 ed-mail" href={MAILTO}>{direct.title}</a>
       {direct.lead && <p class="sc-disclosure" set:html={lit(direct.lead)} />}

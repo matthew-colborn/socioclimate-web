@@ -239,3 +239,19 @@ a.ed-card:hover .go span { transform: translateX(4px); }
 /* "Who we are": one paragraph, set large, the way a firm introduces itself. */
 .ed-intro { margin: 0; max-width: 34ch; font: 300 clamp(1.35rem, 2.4vw, 2rem)/1.4 var(--font-display); letter-spacing: -0.01em; color: var(--paper); }
 @media (min-width: 64rem) { .ed-intro { max-width: 40ch; } }
+
+/* --- Section tones ----------------------------------------------------------
+   A second and third ground so long pages have rhythm: the deep navy band
+   alternates with the ink, and a page may carry one white band for its
+   central statement. On white the lit word moves from cyan (which cannot
+   carry white) to blue-lift, and labels to blue-deep. */
+.ed-section--blue { background: var(--blue-deep); border-bottom-color: transparent; }
+.ed-section--blue + .ed-section--blue { border-top: var(--rule-faint); }
+.ed-section--paper { background: var(--paper); color: var(--ink); border-bottom-color: transparent; }
+.ed-section--paper .ed-section__label { color: var(--blue-deep); }
+.ed-section--paper .ed-h2,
+.ed-section--paper .ed-intro { color: var(--ink); }
+.ed-section--paper .ed-lead { color: var(--blue-deep); }
+.ed-section--paper em { color: var(--blue-lift); }
+.ed-section--paper a { color: var(--blue-lift); }
+.ed-section--paper ::selection { background: var(--blue-lift); color: var(--paper); }

@@ -235,3 +235,7 @@ a.ed-card:hover .go span { transform: translateX(4px); }
 /* The address on Contact is the page's one action, set as a headline. */
 .ed-mail { text-decoration: none; word-break: break-word; }
 .ed-mail:hover { color: var(--cyan-bright); }
+
+/* "Who we are": one paragraph, set large, the way a firm introduces itself. */
+.ed-intro { margin: 0; max-width: 34ch; font: 300 clamp(1.35rem, 2.4vw, 2rem)/1.4 var(--font-display); letter-spacing: -0.01em; color: var(--paper); }
+@media (min-width: 64rem) { .ed-intro { max-width: 40ch; } }

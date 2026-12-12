@@ -15,11 +15,15 @@ const sec = (k: string) => {
   return s;
 };
 const beats = d.beats ?? [];
-const [facts, argument, arms, thinking, close] =
-  ['facts', 'argument', 'arms', 'thinking', 'close'].map(sec);
+const [intro, facts, argument, arms, thinking, close] =
+  ['intro', 'facts', 'argument', 'arms', 'thinking', 'close'].map(sec);
 ---
 <BaseLayout title={d.title} description={d.description} organization={true}>
   <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} primary={d.primary} secondary={d.secondary} tall={true} mark={true} />
+
+  <Section label={intro.label}>
+    <p class="ed-intro" data-reveal set:html={lit(intro.lead!)} />
+  </Section>
 
   <Section label={facts.label}>
     <ul class="ed-facts" data-reveal-stagger>

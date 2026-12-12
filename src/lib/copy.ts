@@ -21,13 +21,6 @@ export function lit(s: string): string {
     .replace(/\[(VERIFY|MATTHEW)([^\]]*)\]/g, '<span class="sc-flag">[$1$2]</span>');
 }
 
-export const KIND_LABEL = {
-  'working-paper': 'Working paper',
-  'operating-paper': 'Operating paper',
-  note: 'Note',
-  log: 'Log',
-} as const;
-
 /** A heading with its line-break marker removed, for <title> and aria use. */
 export const plain = (s: string): string => s.replace(/\s\|\s/g, ' ').replace(/\*/g, '');
 
@@ -36,10 +29,3 @@ export function splitEyebrow(s: string): { n: string; rest: string } {
   const m = s.match(/^(\S+)\s*·\s*(.*)$/);
   return m ? { n: m[1], rest: m[2] } : { n: '', rest: s };
 }
-
-export const RS_STATUS_LABEL = {
-  draft: 'Draft',
-  working: 'Working',
-  published: 'Published',
-  opening: 'Opening',
-} as const;

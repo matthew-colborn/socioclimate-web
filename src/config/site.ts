@@ -7,7 +7,7 @@ export const SITE = {
   domain: 'socioclimate.io',
   origin: 'https://socioclimate.io',
   /** The company line. */
-  tagline: 'SocioClimate invests its own capital in real estate, using quantitative methods.',
+  tagline: 'SocioClimate invests its own capital in real estate, employing mathematical and statistical models.',
   /** The footer line. */
   mission: 'Real estate, by measurement.',
   email: 'matthew@socioclimate.io',

@@ -63,20 +63,4 @@ const pages = defineCollection({
   }),
 });
 
-const research = defineCollection({
-  loader: glob({ base: './src/content/research', pattern: '**/*.mdx' }),
-  schema: z.object({
-    code: z.string().regex(/^RS-\d{2}$/),
-    title: z.string(),
-    kind: z.enum(['working-paper', 'operating-paper', 'note', 'log']),
-    status: z.enum(['draft', 'working', 'published', 'opening']),
-    date: z.string().optional(),
-    version: z.string().optional(),
-    abstract: z.string().optional(),
-    /** false: the row shows in the register as a draft and no page exists. */
-    publish: z.boolean().default(false),
-    notes: z.array(z.string()).default([]),
-  }),
-});
-
-export const collections = { pages, research };
+export const collections = { pages };

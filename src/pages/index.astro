@@ -15,8 +15,8 @@ const sec = (k: string) => {
   return s;
 };
 const beats = d.beats ?? [];
-const [intro, facts, argument, arms, thinking, close] =
-  ['intro', 'facts', 'argument', 'arms', 'thinking', 'close'].map(sec);
+const [intro, facts, argument, arms, close] =
+  ['intro', 'facts', 'argument', 'arms', 'close'].map(sec);
 ---
 <BaseLayout title={d.title} description={d.description} organization={true}>
   <Hero eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} primary={d.primary} secondary={d.secondary} tall={true} mark={true} />
@@ -87,18 +87,6 @@ const [intro, facts, argument, arms, thinking, close] =
       </div>
     </div>
   </section>
-
-  <Section label={thinking.label} title={thinking.title} id="thinking">
-    <div class="ed-cards" data-reveal-stagger>
-      {thinking.items.map((it) => (
-        <a class="ed-card" href={it.href}>
-          <span class="chip">{it.chip}</span>
-          <h3>{it.title}</h3>
-          {it.body && <p>{it.body}</p>}
-        </a>
-      ))}
-    </div>
-  </Section>
 
   <section class="ed-close" aria-labelledby="close-h">
     <div class="wrap" data-reveal-stagger>
